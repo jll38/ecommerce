@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function MainNav() {
   const navLinks = [
@@ -27,7 +28,9 @@ export default function MainNav() {
     <nav id="main-nav">
       <ul>
         {navLinks.map((link) => (
-          <li key={link.label}>{link.label}</li>
+          <li key={link.label}>
+            <Link to={link.href}>{link.label}</Link>
+          </li>
         ))}
       </ul>
     </nav>

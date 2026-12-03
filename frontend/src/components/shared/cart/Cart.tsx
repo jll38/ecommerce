@@ -3,7 +3,7 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import SideDrawer from "../modal/SideDrawer/SideDrawer";
 import { Typography, Box, Button } from "@mui/material";
 import Divider from "@mui/material/Divider";
-import { AWS_S3_BASE_URL } from "../../../constants";
+import { resolveImageUrl } from "../../../constants";
 import { CartContext } from "../../../App";
 
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -46,7 +46,7 @@ export default function Cart() {
               <figure>
                 <img
                   width={100}
-                  src={AWS_S3_BASE_URL + cartItem.product.image_url}
+                  src={resolveImageUrl(cartItem.product.image_url)}
                 />
               </figure>
             </aside>

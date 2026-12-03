@@ -262,7 +262,7 @@ def seed_products(db, categories: dict) -> list:
                     f"after weeks of everyday use. Backed by a 30-day "
                     f"satisfaction guarantee and free returns within the US."
                 ),
-                image_url=f"/products/{slug}.jpg",
+                image_url=f"https://picsum.photos/seed/{slug}/600/400",
             )
             product.categories.append(category)
             # A second category for a handful of items, so the join table

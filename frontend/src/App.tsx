@@ -3,7 +3,7 @@ import logo from "./logo.svg";
 import "./App.css";
 
 import Navigation from "./components/shared/navigation/Navigation";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 //Page Imports
 import Products from "./pages/product/Products";
@@ -22,10 +22,10 @@ function App() {
   return (
     <div className="App">
       <CartContext.Provider value={{cart, setCart}}>
-        <Navigation />
         <BrowserRouter>
+          <Navigation />
           <Routes>
-            <Route path="/" element={<></>}></Route>
+            <Route path="/" element={<Navigate to="/products" replace />}></Route>
             <Route path="/register" element={<Register />}></Route>
             <Route path="/login" element={<Login />}></Route>
             <Route path="/products" element={<Products />}></Route>
@@ -33,6 +33,8 @@ function App() {
               path="/products/:productID/"
               element={<ProductPage />}
             ></Route>
+            {/* Category links have no dedicated pages yet — land on the catalog */}
+            <Route path="*" element={<Navigate to="/products" replace />}></Route>
           </Routes>
         </BrowserRouter>
       </CartContext.Provider>

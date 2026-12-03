@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import CardMedia from "@mui/material/CardMedia";
 import { CardActionArea } from "@mui/material";
 
-import { AWS_S3_BASE_URL } from "../../../../constants";
+import { resolveImageUrl } from "../../../../constants";
 
 
 export default function ProductCard({ product }: any) {
@@ -20,7 +20,7 @@ export default function ProductCard({ product }: any) {
       <CardActionArea href={`/products/${product.slug}`}>
         <CardMedia
           sx={{ height: 200 }}
-          image={AWS_S3_BASE_URL + product.image_url}
+          image={resolveImageUrl(product.image_url)}
           title="green iguana"
         />
         <CardContent>
