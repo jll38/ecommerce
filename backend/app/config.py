@@ -9,6 +9,6 @@ DATABASE = {
     'username': os.getenv('POSTGRES_USER'),
     'password': os.getenv('POSTGRES_PASSWORD'),
     'host': os.getenv('POSTGRES_HOST'),
-    'port': '5432',  # default port for PostgreSQL
+    'port': os.getenv('POSTGRES_PORT', '5432'),  # Fallback to 5432 if not provided in the env file
     'database': os.getenv('POSTGRES_DB'),
 }
