@@ -6,9 +6,9 @@ from app.services.product_service import Product_Service
 product_router = APIRouter()
 
 @product_router.get("/products")
-def read_products(page: int = 0, limit: int = 0):
+def read_products(page: int = 0, limit: int = 10):
     # Convert products_db to a list of Product models
-    return Product_Service.get_products(page,limit)
+    return Product_Service.get_products(page, limit)
 
 @product_router.get("/products/{product_slug}", response_model=ProductBase)
 def read_product(product_slug: str):

@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, Float, Integer, Text, ForeignKey, DateTime, Table
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
 from datetime import datetime
 from app.db import Base
 from .join_tables import product_categories
@@ -17,6 +18,7 @@ class Product(Base):
     blurb = Column(Text, nullable=True)
     description = Column(Text, nullable=True)
     image_url = Column(String, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     reviews = relationship("Review", back_populates="product")
     categories = relationship("Category", secondary=product_categories, back_populates="products")

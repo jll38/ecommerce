@@ -1,4 +1,5 @@
 from typing import List, Dict
+from datetime import datetime
 from sqlalchemy.orm import Session
 from app.models.sqlalchemy import Product, ProductSize, Category
 from app.schemas.product_schemas import ProductBase, ProductResponse, CategoryResponse, ProductSizeResponse
@@ -24,7 +25,8 @@ def map_product_to_response(db_product: Product) -> ProductResponse:
         image_url=db_product.image_url,
         categories=categories,
         sizes=sizes,
-        sale_price=db_product.sale_price
+        sale_price=db_product.sale_price,
+        created_at=db_product.created_at or datetime.now()
     )
 class Product_Service():
     
@@ -39,7 +41,8 @@ class Product_Service():
     # Get a list of all products
     def get_products(page: int = 0, limit: int = 10 ) -> List[Dict]:
         try:
-            products = db.query(Product).offset(page * limit).limit(10).all()
+            limit = max(limit, 1)
+            products = db.query(Product).offset(page * limit).limit(limit).all()
             return products
         except Exception as e:
             db.rollback()
